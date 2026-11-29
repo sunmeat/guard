@@ -15,3 +15,9 @@ dotnet run --project samples/Guard.Web --urls http://localhost:5090
 The web sample serves a Blazor registration form at `/`, a Minimal API at `/api/registrations`, and a bounded raw upload endpoint at `/api/upload`. The upload sample validates only the streaming size and the `X-File-Name` header. It saves no files.
 
 [Builtin rules](built-in-rules.md) · [Web integration](aspnetcore.md) · [Blazor integration](blazor.md)
+
+## Examples in use
+
+![Blazor form showing errors for empty fields](registration-example.png)
+
+![HTML report with Ukrainian diagnostic messages](validation-report.png)

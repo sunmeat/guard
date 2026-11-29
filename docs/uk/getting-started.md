@@ -15,3 +15,9 @@ dotnet run --project samples/Guard.Web --urls http://localhost:5090
 Вебприклад має форму Blazor за маршрутом `/`, Minimal API за `/api/registrations` і маршрут `/api/upload` з лімітом розміру тіла запиту. Приклад завантаження перевіряє розмір потоку та заголовок `X-File-Name`. Файли не зберігаються.
 
 [Вбудовані правила](built-in-rules.md) · [Вебінтеграція](aspnetcore.md) · [Інтеграція Blazor](blazor.md)
+
+## Приклади в роботі
+
+![Форма Blazor показує помилки для порожніх полів](../registration-example.png)
+
+![HTML-звіт із повідомленнями українською мовою](../validation-report.png)

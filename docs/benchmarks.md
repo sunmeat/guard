@@ -12,7 +12,25 @@ The workflow publishes raw results. Collection benchmarks report separate operat
 
 [Benchmark workflow](https://github.com/sunmeat/guard/actions/workflows/benchmarks.yml)
 
-## Measurement environment
+## Hosted benchmark run
+
+GitHub Actions ran BenchmarkDotNet ShortRun on Ubuntu 26.04.1, AMD EPYC 7763 (four logical CPUs), and .NET 10.0.15 x64. The warm job used one process launch, three warmup iterations, and three measurements. The fresh-process Dry job measured one iteration per implementation.
+
+| Guard operation | Mean | Managed allocations |
+| --- | ---: | ---: |
+| Successful null clause | 1.295 ns | 0 B |
+| Failing null clause with caught exception | 1.895 μs | 224 B |
+| Reuse, valid two-field model | 461.098 ns | 1,560 B |
+| Reuse, invalid two-field model | 621.833 ns | 1,760 B |
+| Build and validate, valid two-field model | 296.621 μs | 19,784 B |
+| Indexed diagnostics for 24 entries | 4.119 μs | 8,552 B |
+| First validation in a fresh process | 26.11 ms | 19.77 KiB |
+
+The shortest boolean checks are close to timer overhead. The warm results support building a plan once when validating the same model repeatedly.
+
+[GitHub Actions reports](https://github.com/sunmeat/guard/actions/runs/46290234298/artifacts/15322350491)
+
+## Local Measurement environment
 
 Debian GNU/Linux 13, Linux 6.18.57, Intel Xeon Platinum 8573C (2.30 GHz, three available cores), and an 8 GiB container memory limit. BenchmarkDotNet 0.15.8, SDK 11.0.100, and .NET 10.0.15 x64 RyuJIT.
 

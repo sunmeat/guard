@@ -108,7 +108,7 @@ public static partial class Guard
         }
         var wallClock = DateTime.SpecifyKind(value, DateTimeKind.Unspecified);
         var zone = (clock ?? TimeProvider.System).LocalTimeZone;
-        if (zone.IsInvalidTime(wallClock))
+        if (zone.IsInvalidTime(wallClock) || zone.IsAmbiguousTime(wallClock))
         {
             instant = default;
             return false;

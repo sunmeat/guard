@@ -3,13 +3,15 @@ using Sunmeat.Guard;
 using Sunmeat.Guard.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.WebHost.UseStaticWebAssets();
 builder.Services.AddGuard();
 builder.Services.AddGuardValidator(Guard.For<Registration>().Rule(x => x.Email).Email().Rule(x => x.Name).NotWhiteSpace().Build());
 builder.Services.AddRazorComponents().AddInteractiveServerComponents();
 
 var app = builder.Build();
 app.UseAntiforgery();
-app.MapRazorComponents<RegistrationForm>().AddInteractiveServerRenderMode();
+app.MapStaticAssets();
+app.MapRazorComponents<App>().AddInteractiveServerRenderMode();
 app.MapPost("/api/registrations", (Registration data) => Results.NoContent()).ValidateWithGuard<Registration>();
 
 const long uploadLimit = 1_048_576;
