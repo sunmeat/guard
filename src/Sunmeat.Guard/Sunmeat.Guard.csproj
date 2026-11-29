@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>$(GuardFrameworks)</TargetFrameworks>
+    <PackageId>Sunmeat.Guard</PackageId>
+    <IsPackable>true</IsPackable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <EnablePackageValidation>true</EnablePackageValidation>
+    <Description>Validate everything. Complicate nothing. Guard clauses, boolean checks, fluent validation, and extensible data validation for .NET.</Description>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>$(GuardFrameworks)</TargetFrameworks>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Sunmeat.Guard/Sunmeat.Guard.csproj" />
+    <ProjectReference Include="../../src/Sunmeat.Guard.Documents/Sunmeat.Guard.Documents.csproj" />
+    <ProjectReference Include="../../src/Sunmeat.Guard.AspNetCore/Sunmeat.Guard.AspNetCore.csproj" />
+    <ProjectReference Include="../../src/Sunmeat.Guard.Blazor/Sunmeat.Guard.Blazor.csproj" />
+    <ProjectReference Include="../../src/Sunmeat.Guard.Prism/Sunmeat.Guard.Prism.csproj" />
+    <ProjectReference Include="../../src/Sunmeat.Guard.Pulse/Sunmeat.Guard.Pulse.csproj" />
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" PrivateAssets="all" />
+    <PackageReference Include="coverlet.collector" Version="6.0.4" PrivateAssets="all" />
+    <Using Include="Xunit" />
+  </ItemGroup>
+</Project>

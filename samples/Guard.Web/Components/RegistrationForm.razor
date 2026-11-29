@@ -1,0 +1,38 @@
+@page "/"
+@using Microsoft.AspNetCore.Components.Forms
+@using Microsoft.AspNetCore.Components.Web
+@using static Microsoft.AspNetCore.Components.Web.RenderMode
+@using Sunmeat.Guard
+@using Sunmeat.Guard.Blazor
+@rendermode InteractiveServer
+@inject GuardValidator<Registration> Rules
+
+<PageTitle>Guard registration example</PageTitle>
+<main style="max-width:38rem;margin:3rem auto;padding:0 1rem;font:1rem system-ui">
+    <h1>Registration</h1>
+    <EditForm Model="@model" OnSubmit="@Submit" FormName="registration">
+        <GuardEditValidator T="Registration" Validator="@Rules" @ref="validator" />
+        <p>
+            <label>Name <InputText @bind-Value="model.Name" /></label>
+            <ValidationMessage For="@(() => model.Name)" />
+        </p>
+        <p>
+            <label>Email <InputText @bind-Value="model.Email" /></label>
+            <ValidationMessage For="@(() => model.Email)" />
+        </p>
+        <button type="submit">Validate registration</button>
+        @if (accepted)
+        {
+            <p role="status">Registration data is valid.</p>
+        }
+    </EditForm>
+</main>
+<script src="_framework/blazor.web.js"></script>
+
+@code {
+    private readonly Registration model = new();
+    private GuardEditValidator<Registration>? validator;
+    private bool accepted;
+
+    private async Task Submit() => accepted = await validator!.ValidateAsync();
+}

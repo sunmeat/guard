@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>$(GuardFrameworks)</TargetFrameworks>
+    <PackageId>Sunmeat.Guard.Prism</PackageId>
+    <IsPackable>true</IsPackable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <EnablePackageValidation>true</EnablePackageValidation>
+    <Description>Export Sunmeat.Guard diagnostics to six formats using Sunmeat.Prism.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Sunmeat.Guard/Sunmeat.Guard.csproj" />
+    <PackageReference Include="Sunmeat.Prism" Version="1.0.2" />
+  </ItemGroup>
+</Project>

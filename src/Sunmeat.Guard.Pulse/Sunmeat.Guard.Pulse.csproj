@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>$(GuardFrameworks)</TargetFrameworks>
+    <PackageId>Sunmeat.Guard.Pulse</PackageId>
+    <IsPackable>true</IsPackable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <EnablePackageValidation>true</EnablePackageValidation>
+    <Description>Log validation counts and render Sunmeat.Guard diagnostics with Sunmeat.Pulse.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Sunmeat.Guard/Sunmeat.Guard.csproj" />
+    <PackageReference Include="Sunmeat.Pulse" Version="1.0.0" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>$(GuardFrameworks)</TargetFrameworks>
+    <PackageId>Sunmeat.Guard.Blazor</PackageId>
+    <IsPackable>true</IsPackable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <EnablePackageValidation>true</EnablePackageValidation>
+    <Description>Sunmeat.Guard integration for Blazor EditContext and asynchronous form validation.</Description>
+    <GuardBlazorVersion Condition="'$(TargetFramework)' == 'net8.0'">8.0.34</GuardBlazorVersion>
+    <GuardBlazorVersion Condition="'$(TargetFramework)' == 'net9.0'">9.0.23</GuardBlazorVersion>
+    <GuardBlazorVersion Condition="'$(TargetFramework)' == 'net10.0'">10.0.15</GuardBlazorVersion>
+    <GuardBlazorVersion Condition="'$(TargetFramework)' == 'net11.0'">11.0.0</GuardBlazorVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Sunmeat.Guard/Sunmeat.Guard.csproj" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.Forms" Version="$(GuardBlazorVersion)" />
+  </ItemGroup>
+</Project>
