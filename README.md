@@ -16,9 +16,9 @@ Guard validates arguments, objects, collections, text, numbers, files, and docum
 
 ## Install
 
-Version **1.0.0** is prepared for release. Before publication, build and install it from a local feed. [Build and publish](https://github.com/sunmeat/guard/blob/main/docs/publishing.md)
+Current release: **1.0.0**. Install from NuGet or build and install locally. [Build and publish](https://github.com/sunmeat/guard/blob/main/docs/publishing.md)
 
-After publication on NuGet.org, install that version using the .NET CLI.
+Install this version using the .NET CLI:
 
 ```shell
 dotnet add package Sunmeat.Guard --version 1.0.0
